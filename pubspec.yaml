@@ -13,14 +13,14 @@ dependencies:
   audioplayers: ^6.8.1
   bergamot_translator:
     path: packages/bergamot_translator
-  bloc: ^9.2.1
+  bloc: ^9.2.2
   cryptography: ^2.9.0
   dynamic_color: ^2.1.0
   equatable: ^3.0.0
-  file_picker: ^13.3.2
+  file_picker: ^13.4.1
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   flutter_localizations:
     sdk: flutter
   flutter_secure_storage: ^11.2.0
@@ -54,8 +54,8 @@ dependencies:
   xml: ^7.1.0
 
 dev_dependencies:
-  bloc_lint: ^0.4.2
-  bloc_test: ^10.0.0
+  bloc_lint: ^0.4.4
+  bloc_test: ^10.0.1
   bloc_tools: ^0.1.0-dev.24
   crypto: ^3.0.8
   flutter_test:
