@@ -241,8 +241,11 @@ abstract final class AppRoutes {
 
   /// The proofreading tab with [text] in its input (nothing is sent until
   /// the user asks), e.g. `/proofread?text=I%20has%20a%20cat`.
-  static String proofreadText({String? text}) =>
-      _location(proofread, {'text': ?text});
+  ///
+  /// [language] (a BCP-47 code such as `de` or `en-GB`) is the language the
+  /// text is written in, e.g. the target of a translation being polished.
+  static String proofreadText({String? text, String? language}) =>
+      _location(proofread, {'text': ?text, 'lang': ?language});
 
   /// The dictionary showing [word] (`from`: the word's language, `to`: the
   /// language of the translations), e.g. `/dictionary?word=gato&from=es`.
