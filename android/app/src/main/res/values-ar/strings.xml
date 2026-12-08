@@ -51,4 +51,15 @@
     <string name="tile_live_captions_label">الترجمة المباشرة</string>
     <string name="tile_live_captions_description">تشغيل الترجمة المباشرة في Mozhi أو إيقافها</string>
     <string name="live_captions_locked">Mozhi مقفل</string>
+    <!-- Model downloads foreground service (ModelDownloadService). -->
+    <string name="notification_channel_downloads">تنزيلات النماذج</string>
+    <string name="notification_channel_downloads_description">يظهر أثناء تنزيل Mozhi للغات بلا اتصال أو نماذج الصوت أو الذكاء الاصطناعي</string>
+    <string name="notification_downloads_title">جارٍ تنزيل النموذج</string>
+    <string name="notification_downloads_cancel">إلغاء</string>
+
+    <!-- Opt-in offline notification translation (NotificationTranslateService). -->
+    <string name="notification_translate_service_label">ترجمة الإشعارات بلا اتصال من Mozhi</string>
+    <string name="notification_channel_translate_notifications">الإشعارات المترجَمة</string>
+    <string name="notification_channel_translate_notifications_description">ترجمات بلا اتصال للإشعارات الواردة من التطبيقات الأخرى</string>
+    <string name="notification_translated_title">إشعار مترجَم</string>
 </resources>

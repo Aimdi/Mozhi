@@ -115,6 +115,7 @@ class AppSettings extends Equatable {
     this.conversation = const ConversationPreferences(),
     this.instantTranslate = true,
     this.instantTranslateAi = true,
+    this.autoExtras = false,
     this.saveHistory = true,
     this.showTransliteration = true,
     this.recentLanguages = const [],
@@ -151,6 +152,7 @@ class AppSettings extends Equatable {
     this.terminalAccent = kTerminalAmber,
     this.dictionarySource,
     this.dictionaryTarget,
+    this.settingTimestamps = const {},
   });
 
   /// Tolerant counterpart of [toJson]: missing or invalid fields fall back to
@@ -189,6 +191,7 @@ class AppSettings extends Equatable {
           _bool(json['instantTranslate']) ?? defaults.instantTranslate,
       instantTranslateAi:
           _bool(json['instantTranslateAi']) ?? defaults.instantTranslateAi,
+      autoExtras: _bool(json['autoExtras']) ?? defaults.autoExtras,
       saveHistory: _bool(json['saveHistory']) ?? defaults.saveHistory,
       showTransliteration:
           _bool(json['showTransliteration']) ?? defaults.showTransliteration,
@@ -266,6 +269,7 @@ class AppSettings extends Equatable {
       },
       dictionarySource: _object(json['dictionarySource'], Language.fromJson),
       dictionaryTarget: _object(json['dictionaryTarget'], Language.fromJson),
+      settingTimestamps: _timestamps(json['settingTimestamps']),
     );
   }
 
@@ -346,6 +350,11 @@ class AppSettings extends Equatable {
   /// tokens). On by default, like Kagi: translation is automatic for every
   /// online engine, and the go button translates at once.
   final bool instantTranslateAi;
+
+  /// Automatically load word insights and alternative translations in the
+  /// background after an AI translation finishes. Off by default to avoid
+  /// unexpected extra requests.
+  final bool autoExtras;
   final bool saveHistory;
   final bool showTransliteration;
 
@@ -507,6 +516,11 @@ class AppSettings extends Equatable {
   /// it; null until then (see [dictionarySource]).
   final Language? dictionaryTarget;
 
+  /// Per-field UTC epoch-millisecond timestamps for synced preferences
+  /// (`SettingsBackupSection`), so multi-device sync converges without
+  /// rewriting unchanged settings on every run.
+  final Map<String, int> settingTimestamps;
+
   /// The theme mode the app uses: [themeMode], except that the terminal
   /// look is dark when it follows the system (it has a light, paper
   /// variant for an explicit "Light").
@@ -548,6 +562,7 @@ class AppSettings extends Equatable {
     ConversationPreferences? conversation,
     bool? instantTranslate,
     bool? instantTranslateAi,
+    bool? autoExtras,
     bool? saveHistory,
     bool? showTransliteration,
     List<Language>? recentLanguages,
@@ -584,6 +599,7 @@ class AppSettings extends Equatable {
     int? terminalAccent,
     Language? Function()? dictionarySource,
     Language? Function()? dictionaryTarget,
+    Map<String, int>? settingTimestamps,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -603,6 +619,7 @@ class AppSettings extends Equatable {
       conversation: conversation ?? this.conversation,
       instantTranslate: instantTranslate ?? this.instantTranslate,
       instantTranslateAi: instantTranslateAi ?? this.instantTranslateAi,
+      autoExtras: autoExtras ?? this.autoExtras,
       saveHistory: saveHistory ?? this.saveHistory,
       showTransliteration: showTransliteration ?? this.showTransliteration,
       recentLanguages: recentLanguages ?? this.recentLanguages,
@@ -644,6 +661,7 @@ class AppSettings extends Equatable {
       dictionaryTarget: dictionaryTarget != null
           ? dictionaryTarget()
           : this.dictionaryTarget,
+      settingTimestamps: settingTimestamps ?? this.settingTimestamps,
     );
   }
 
@@ -679,6 +697,7 @@ class AppSettings extends Equatable {
       'conversation': conversation.toJson(),
       'instantTranslate': instantTranslate,
       'instantTranslateAi': instantTranslateAi,
+      'autoExtras': autoExtras,
       'saveHistory': saveHistory,
       'showTransliteration': showTransliteration,
       'recentLanguages': [
@@ -721,6 +740,7 @@ class AppSettings extends Equatable {
         'dictionarySource': language.toJson(),
       if (dictionaryTarget case final language?)
         'dictionaryTarget': language.toJson(),
+      if (settingTimestamps.isNotEmpty) 'settingTimestamps': settingTimestamps,
     };
   }
 
@@ -742,6 +762,7 @@ class AppSettings extends Equatable {
     conversation,
     instantTranslate,
     instantTranslateAi,
+    autoExtras,
     saveHistory,
     showTransliteration,
     recentLanguages,
@@ -778,6 +799,7 @@ class AppSettings extends Equatable {
     terminalAccent,
     dictionarySource,
     dictionaryTarget,
+    settingTimestamps,
   ];
 }
 
@@ -820,6 +842,17 @@ T? _object<T>(Object? value, T Function(Map<String, dynamic> json) parse) {
 
 /// Parses a JSON list element by element, skipping invalid elements. Returns
 /// null when [value] is not a list at all.
+Map<String, int> _timestamps(Object? value) {
+  if (value is! Map) return const {};
+  final out = <String, int>{};
+  for (final MapEntry(:key, :value) in value.entries) {
+    if (key is String && key.isNotEmpty && value is num && value >= 0) {
+      out[key] = value.toInt();
+    }
+  }
+  return out.isEmpty ? const {} : Map.unmodifiable(out);
+}
+
 List<T>? _list<T>(Object? value, T Function(Map<String, dynamic> json) parse) {
   if (value is! List) return null;
   return List.unmodifiable([

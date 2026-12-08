@@ -51,4 +51,15 @@
     <string name="tile_live_captions_label">Teks langsung</string>
     <string name="tile_live_captions_description">Mulai atau hentikan teks langsung Mozhi</string>
     <string name="live_captions_locked">Mozhi terkunci</string>
+    <!-- Model downloads foreground service (ModelDownloadService). -->
+    <string name="notification_channel_downloads">Unduhan model</string>
+    <string name="notification_channel_downloads_description">Ditampilkan saat Mozhi mengunduh bahasa offline, model suara, atau model AI</string>
+    <string name="notification_downloads_title">Mengunduh model</string>
+    <string name="notification_downloads_cancel">Batal</string>
+
+    <!-- Opt-in offline notification translation (NotificationTranslateService). -->
+    <string name="notification_translate_service_label">Terjemahan notifikasi offline Mozhi</string>
+    <string name="notification_channel_translate_notifications">Notifikasi yang diterjemahkan</string>
+    <string name="notification_channel_translate_notifications_description">Terjemahan offline untuk notifikasi masuk dari aplikasi lain</string>
+    <string name="notification_translated_title">Notifikasi yang diterjemahkan</string>
 </resources>

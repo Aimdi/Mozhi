@@ -51,4 +51,15 @@
     <string name="tile_live_captions_label">Napisy na żywo</string>
     <string name="tile_live_captions_description">Włącz lub wyłącz napisy na żywo w Mozhi</string>
     <string name="live_captions_locked">Mozhi jest zablokowany</string>
+    <!-- Model downloads foreground service (ModelDownloadService). -->
+    <string name="notification_channel_downloads">Pobieranie modeli</string>
+    <string name="notification_channel_downloads_description">Widoczne, gdy Mozhi pobiera języki offline, modele głosowe lub AI</string>
+    <string name="notification_downloads_title">Pobieranie modelu</string>
+    <string name="notification_downloads_cancel">Anuluj</string>
+
+    <!-- Opt-in offline notification translation (NotificationTranslateService). -->
+    <string name="notification_translate_service_label">Tłumaczenie powiadomień offline Mozhi</string>
+    <string name="notification_channel_translate_notifications">Przetłumaczone powiadomienia</string>
+    <string name="notification_channel_translate_notifications_description">Tłumaczenia offline przychodzących powiadomień z innych aplikacji</string>
+    <string name="notification_translated_title">Przetłumaczone powiadomienie</string>
 </resources>

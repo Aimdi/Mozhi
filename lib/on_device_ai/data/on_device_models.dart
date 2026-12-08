@@ -6,6 +6,7 @@ import 'package:llama_engine/llama_engine.dart';
 import 'package:mozhi/core/key_value_store.dart';
 import 'package:mozhi/offline/cubit/offline_models_cubit.dart'
     show OfflineModelsCubit;
+import 'package:mozhi/platform/download_foreground_service.dart';
 import 'package:mozhi/platform/native_memory.dart';
 import 'package:mozhi/settings/models/model_source.dart';
 
@@ -282,7 +283,8 @@ class OnDeviceModels {
     if (!overMeteredNetwork && await wifiOnly() && await _isMetered()) {
       throw const OnDeviceModelMeteredException();
     }
-    final download = _Download(model.size)..listeners.addAll([?onProgress]);
+    final download = _Download(model.totalSize)
+      ..listeners.addAll([?onProgress]);
     download.future = _download(model, download);
     _downloads[id] = download;
     try {
@@ -297,9 +299,20 @@ class OnDeviceModels {
     manager
       ..mirror = source.mirror()
       ..fallbackToDefault = source.fallsBackToDefault;
-    await manager.install(
-      model,
-      onProgress: (progress) => download.report(progress.receivedBytes),
+    await DownloadForegroundCoordinator.instance.track(
+      label: model.displayName,
+      onCancel: () async => cancelDownload(model.id),
+      run: (reportForeground) => manager.install(
+        model,
+        onProgress: (progress) {
+          download.report(progress.receivedBytes);
+          reportForeground(
+            progress.totalBytes == 0
+                ? 1
+                : progress.receivedBytes / progress.totalBytes,
+          );
+        },
+      ),
     );
     await _choose(model);
     await _refresh(notify: true);
