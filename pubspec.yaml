@@ -51,7 +51,7 @@ dependencies:
   url_launcher: ^6.3.3
   whisper_speech:
     path: packages/whisper_speech
-  xml: ^7.1.0
+  xml: ^7.2.0
 
 dev_dependencies:
   bloc_lint: ^0.4.2
@@ -62,7 +62,7 @@ dev_dependencies:
     sdk: flutter
   mocktail: ^1.0.5
   path: ^1.9.1
-  very_good_analysis: ^11.0.0
+  very_good_analysis: ^11.1.0
 
 flutter:
   generate: true
